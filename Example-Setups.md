@@ -1,0 +1,1 @@
+Examples of common setups and how to configure DrPlotter for each.
