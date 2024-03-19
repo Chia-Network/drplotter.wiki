@@ -4,7 +4,7 @@ Instead of using the token system to connect your `drsolver` and `drchia harvest
 
 
 <p align="center" alt="Diagram of DrPlotter components">
-  <img src="images/drplotter-solver-harvester-server-farmer.png" />
+  <img src="https://github.com/drnick23/drplotter/blob/main/images/drplotter-solver-harvester-server-farmer.png" />
 </p>
 
 
