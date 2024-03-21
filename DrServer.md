@@ -133,6 +133,10 @@ Then congrats, your drchia harvester has found your drplots and is now ready to 
 
 You'll also notice there are some warning logs, if you haven't yet setup a DrSolver to use the GPU to decmpress all those proofs. That's what we'll do next.
 
+> [!NOTE]
+If you're having trouble connecting with your harvester, create and [set a client token for the harvester as outlined here](https://github.com/drnick23/drplotter?tab=readme-ov-file#setting-up-your-drplotter_client_token).
+
+
 
 ### 5. Connect your DrSolvers
 
