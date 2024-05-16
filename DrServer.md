@@ -1,6 +1,6 @@
 # Using DrServer
 
-Instead of using the token system to connect your `drsolver` and `drchia harvester`'s by routing them through drplotter.com, a local or self-hosted option is to use `drserver`. This is how it fits together in the system:
+The `drserver` acts as a gateway between all your `drchia harvester`s and `drsolvers`. This is how it fits together in the system:
 
 
 <p align="center" alt="Diagram of DrPlotter components">
@@ -39,9 +39,6 @@ The default port is 8080, and you check it's running by opening a web browser to
 drserver --port 8080
 ```
 
-> [!IMPORTANT]  
-> Keep connected to drplotter.com to support development and avoid a temporary 10% drop in plot rewards. This measure, necessary for developer fee collection, ensures service continuity even if drplotter.com goes down. It's temporary until CHIP-22 integration is complete.
-
 ### 2. Set your DRSERVER_IP_ADDRESS environment variables
 
 Take note of what local ip address your drserver is running on. For every different machine you have running DrPlotter services, set the environment variable `DRSERVER_IP_ADDRESS`.
@@ -71,8 +68,7 @@ Take note of what local ip address your drserver is running on. For every differ
 ### 3. Setup your DrChia harvesters
 
 > [!IMPORTANT]  
-> Currently `drchia harvester` can only connect to a chia farmer PRIOR to version 2.2, i.e. use 2.1.x.  If you use the latest chia farmer the `drchia harvester` will fail to connect and will not submit proofs to the `drsolver`'s.
-
+> Make sure you have Chia farmer 2.2.x or later on a separate machine that you can connect to with the drchia harvester.
 
 -  If you're on a new install, first run:
 
@@ -91,7 +87,7 @@ Take note of what local ip address your drserver is running on. For every differ
    nano ~/.chia/mainnet/config/config.yaml
    ```
  
-   Look for **farmer_peer:** under the **harvester:** section, and edit the ip to point to your farmer ip.
+   Look for **farmer_peers:** under the **harvester:** section, and edit the ip to point to your farmer ip.
     e.g.
     ``` 
     harvester:
@@ -131,11 +127,7 @@ If you see logs similar to this:
 
 Then congrats, your drchia harvester has found your drplots and is now ready to harvest.
 
-You'll also notice there are some warning logs, if you haven't yet setup a DrSolver to use the GPU to decmpress all those proofs. That's what we'll do next.
-
-> [!NOTE]
-If you're having trouble connecting with your harvester, create and [set a client token for the harvester as outlined here](https://github.com/drnick23/drplotter?tab=readme-ov-file#setting-up-your-drplotter_client_token).
-
+You'll also notice there are some warning logs, if you haven't yet setup a DrSolver to use the GPU to decompress all those proofs. That's what we'll do next.
 
 
 ### 5. Connect your DrSolvers
@@ -197,8 +189,38 @@ To check your DrPlots are submitting proofs, it's recommended to join a pool and
 
 As a result, you can effectively monitor and ensure that your drplots are being farmed correctly and submitting proofs to the pool as anticipated.
 
-## Join Our Community
+# Securing your DrServer Remotely
 
-For real-time support, questions, or to engage with the DrPlotter community, please join the official DrPlotter Discord channel. Whether you're looking for help, interested in contributing, or just want to discuss Chia farming strategies, it's the perfect place to connect with fellow users and the developer.
+To take advantage of the remote features of DrServer, for instance, so that you can run your DrSolver's also on remote rentable instances, you can secure your server to ensure only your DrChia harvesters and DrSolvers are able to connect using a token system.
 
-👉 [Join the DrPlotter Discord Community](https://discord.gg/Uk3wQ9ztev)
+First, on your DrServer generate a token:
+
+``drserver --generate-token``
+
+and you will see output similar to this:
+
+``Generated validation token: SLJNCYo0dsEfpl8nRcuV5qDPWD3sYwAoWJMU9ghzpSEafqGG``
+
+Then, run your drserver with that token:
+
+```
+drserver --token SLJNCYo0dsEfpl8nRcuV5qDPWD3sYwAoWJMU9ghzpSEafqGG    <-- use your own token here
+```
+
+Alternatively, you can set DRPLOTTER_CLIENT_TOKEN as your environment variable, and drserver will use that if you don't specify the token directly. 
+
+When no token is passed in the command line or no DRPLOTTER_CLIENT_TOKEN is set in your environment for DrServer, then anyone can connect to your DrServer without authenticating.
+
+## Authenticate your DrSolvers
+
+If your DrServer requires a token, use that same token when starting your DrSolver, like so:
+
+```
+drsolver --drserver-ip mydrserver.com:8080 --token [YOUR TOKEN HERE WITHOUT BRACKETS]
+```
+
+Alternatively, if you don't specify a token you can set DRPLOTTER_CLIENT_TOKEN in your environment variables as well.
+
+## Authenticate your DrChia Harvesters
+
+To connect your harvester with your DrServer that requires a token to authenticate, make sure to set the DRPLOTTER_CLIENT_TOKEN and the DRSERVER_IP_ADDRESS in the environment variables.
